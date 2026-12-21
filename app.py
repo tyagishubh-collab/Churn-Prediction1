@@ -8,7 +8,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.pipeline import Pipeline
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=".", static_url_path="")
 CORS(app)
 INPUT_FEATURES = [
     "gender",
@@ -321,6 +321,9 @@ def build_radar_scores(payload: dict):
     }
     return radar_scores
 
+@app.route("/")
+def home():
+    return app.send_static_file("index.html")
 @app.route("/predict", methods=["POST"])
 def predict():
     try:
